@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodMate — Your Daily Wellness Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🌿</span>
+          <span class="logo-text">MoodMate</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-view="chat">
+          <span class="nav-icon">💬</span><span class="nav-label">Chat Hub</span>
+        </button>
+        <button class="nav-btn" data-view="tracker">
+          <span class="nav-icon">📊</span><span class="nav-label">Mood Tracker</span>
+        </button>
+        <button class="nav-btn" data-view="tips">
+          <span class="nav-icon">✨</span><span class="nav-label">Wellness Tips</span>
+        </button>
+        <button class="nav-btn" data-view="journal">
+          <span class="nav-icon">📖</span><span class="nav-label">My Journal</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="clear-btn" id="clearHistory">🗑 <span>Clear All</span></button>
+        <p class="sidebar-note">Data stored locally. Private &amp; secure.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="view active" id="view-chat">
+        <div class="chat-layout-wrapper">
+          
+          <div class="chat-dashboard-left">
+            <div class="dashboard-welcome">
+              <span class="welcome-tag">Your Safe Space</span>
+              <h2>Welcome Back!</h2>
+              <p>How is your day shaping up? Check out your shortcuts below or drop a message to your wellness guide to start venting.</p>
+            </div>
+
+            <div class="quick-action-cards">
+              <div class="action-card" onclick="document.querySelector('[data-view=tracker]').click()">
+                <span class="card-icon">📊</span>
+                <div class="action-card-content">
+                  <h3>View Analytics</h3>
+                  <p>Track patterns in your mood logs from the last 35 days.</p>
+                </div>
+              </div>
+              <div class="action-card" onclick="document.querySelector('[data-view=journal]').click()">
+                <span class="card-icon">📖</span>
+                <div class="action-card-content">
+                  <h3>Write Journal</h3>
+                  <p>Pour your thoughts out in your confidential diary room.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-container-right">
+            <div class="chat-header">
+              <div class="bot-avatar" id="botAvatar">🌿</div>
+              <div class="chat-header-info">
+                <h1 class="bot-name">MoodMate Assistant</h1>
+                <span class="bot-status" id="botStatus">● Online — here for you</span>
+              </div>
+              <div class="streak-badge" id="streakBadge" title="Your check-in streak">
+                🔥 <span id="streakCount">0</span>d streak
+              </div>
+            </div>
+
+            <div class="chat-window" id="chatWindow" role="log" aria-live="polite"></div>
+
+            <div class="quick-replies" id="quickReplies"></div>
+
+            <div class="chat-input-bar">
+              <textarea id="userInput" placeholder="Tell me how you're feeling…" rows="1" aria-label="Type your message"></textarea>
+              <button class="send-btn" id="sendBtn" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="view" id="view-tracker">
+        <div class="view-header">
+          <h2>Mood Tracker</h2>
+          <p class="view-subtitle">Your emotional journey — last 35 days</p>
+        </div>
+        <div class="tracker-grid" id="trackerGrid"></div>
+        <div class="mood-legend">
+          <span class="legend-item"><span class="dot" style="background:#4ade80"></span>Great</span>
+          <span class="legend-item"><span class="dot" style="background:#a3e635"></span>Good</span>
+          <span class="legend-item"><span class="dot" style="background:#facc15"></span>Okay</span>
+          <span class="legend-item"><span class="dot" style="background:#fb923c"></span>Low</span>
+          <span class="legend-item"><span class="dot" style="background:#f87171"></span>Rough</span>
+        </div>
+        <div class="mood-stats" id="moodStats"></div>
+      </section>
+
+      <section class="view" id="view-tips">
+        <div class="view-header">
+          <h2>Wellness Toolkit</h2>
+          <p class="view-subtitle">Evidence-based techniques for tough moments</p>
+        </div>
+        <div class="tips-filter">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="breathing">Breathing</button>
+          <button class="filter-btn" data-category="grounding">Grounding</button>
+          <button class="filter-btn" data-category="movement">Movement</button>
+          <button class="filter-btn" data-category="mindset">Mindset</button>
+        </div>
+        <div class="tips-grid" id="tipsGrid"></div>
+      </section>
+
+      <section class="view" id="view-journal">
+        <div class="view-header">
+          <h2>My Journal</h2>
+          <p class="view-subtitle">Your private space to reflect freely</p>
+        </div>
+        <div class="journal-entry-box">
+          <textarea id="journalInput" placeholder="What's on your mind today? Write freely…" rows="5"></textarea>
+          <div class="journal-actions">
+            <span class="journal-date" id="journalDate"></span>
+            <button class="save-journal-btn" id="saveJournal">Save Entry</button>
+          </div>
+        </div>
+        <div class="journal-entries" id="journalEntries"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="tip-modal-overlay" id="tipModal" hidden>
+    <div class="tip-modal" role="dialog" aria-modal="true">
+      <button class="tip-modal-close" id="tipModalClose" aria-label="Close">✕</button>
+      <span class="tip-modal-emoji" id="tipModalEmoji"></span>
+      <div class="tip-modal-title" id="tipModalTitle"></div>
+      <p class="tip-modal-desc" id="tipModalDesc"></p>
+      <ul class="tip-modal-steps" id="tipModalSteps"></ul>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/chat.js"></script>
+  <script src="/static/js/tracker.js"></script>
+  <script src="/static/js/tips.js"></script>
+  <script src="/static/js/journal.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

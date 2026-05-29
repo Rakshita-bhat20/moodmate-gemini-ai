@@ -1,0 +1,16 @@
+# Ignore the environment secret file
+.env
+
+# Ignore the local virtual environment folder
+.venv/
+venv/
+ENV/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore the local SQLite database file so your private logs aren't uploaded
+instance/
+moodmate.db
+*.db
